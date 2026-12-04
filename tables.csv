@@ -1,3 +1,5 @@
 tableId,capacity,permittedCombinations
 T1,2,T1+T2
 T2,2,T1+T2
+T3,4,
+T4,6,
