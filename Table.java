@@ -20,4 +20,12 @@ public class Table {
     public String getPermittedCombinations() {
         return permittedCombinations;
     }
+
+    public boolean isAvailable() {
+        return (capacity == 0);
+    }
+
+    public void setAvailable(boolean available){
+        
+    }
 }
