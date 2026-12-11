@@ -21,11 +21,5 @@ public class Table {
         return permittedCombinations;
     }
 
-    public boolean isAvailable() {
-        return (capacity == 0);
-    }
 
-    public void setAvailable(boolean available){
-        
-    }
 }
