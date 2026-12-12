@@ -1,33 +1,23 @@
 import java.util.ArrayList;
 
 public class Party {
-    private String partyId;
-    private String arrivalTime;
-    private int size;
-    private int status;
-    private Arraylist<Table> assignedTables;
-    private int seatingTime;
-    private int departureTime;
-    private int releaseTime;
-    private int unseatedTime;
-    private int unseatedReason;
+    private final String partyId;
+    private final int arrivalTime;
+    private final int size;
+    private final int inputOrder;
 
-
-    public Party(String partyId, String arrivalTime, int size) {
+    public Party(String partyId, int arrivalTime, int size, int inputOrder) {
         this.partyId = partyId;
         this.arrivalTime = arrivalTime;
         this.size = size;
+        this.inputOrder = inputOrder;
     }
 
-    public void assignTables(Arraylist<Table> tables, int time){
-
-    }
-
-    public String getId() {
+    public String getPartyId() {
         return partyId;
     }
 
-    public String getArrivalTime() {
+    public int getArrivalTime() {
         return arrivalTime;
     }
 
@@ -35,4 +25,8 @@ public class Party {
         return size;
     }
 
+    public int getInputOrder() {
+        return inputOrder;
+    }
+    
 }
