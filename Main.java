@@ -19,7 +19,7 @@ public class Main {
             }
             System.out.println("Tables: " + tables.size());
             System.out.println("Total seats: " + totalSeats);
-
+        
             System.out.println();
 
             int totalDiners = 0;
