@@ -17,9 +17,9 @@ public class Simulation {
     private int extraMinutesPerDiner;
 
     public static void main(String[] args) {
-        Simulation simulation = new simulation();
+        Simulation simulation = new Simulation();
 
-        if(simulation.loadInputs()) {
+        if (simulation.loadInputs()) {
             simulation.printSummary();
         }
     }
@@ -39,11 +39,9 @@ public class Simulation {
             System.out.println("Input error: " + e);
         }
         tables.clear();
-     parties.clear();
-    return false;
-
+        parties.clear();
+        return false;
     }
-
 
     private void loadSettings() throws FileNotFoundException {
         String file = "settings.csv";
@@ -109,7 +107,6 @@ public class Simulation {
             throw new IllegalArgumentException(
                     file + ": Closing time must be after opening time.");
         }
-
     }
 
     private void loadTables() throws FileNotFoundException {
@@ -182,6 +179,97 @@ public class Simulation {
             }
         }
     }
+
+    private void printSummary() {
+        long totalSeats = 0;
+        long totalDiners = 0;
+
+        System.out.println("RESTAURANT SEATING SIMULATION");
+        System.out.println("All three input files loaded.");
+
+        System.out.println("\nTables");
+        for (Table table : tables) {
+            System.out.println(table.getTableId() + " has "
+                    + table.getCapacity() + " seats.");
+            totalSeats += table.getCapacity();
+        }
+
+        System.out.println("\nArrivals");
+        for (Party party : parties) {
+            System.out.println(party.getPartyId() + " arrives at minute "
+                    + party.getArrivalTime() + " with "
+                    + party.getSize() + " diners.");
+            totalDiners += party.getSize();
+        }
+
+        System.out.println("\nTables: " + tables.size());
+        System.out.println("Total seats: " + totalSeats);
+        System.out.println("Parties: " + parties.size());
+        System.out.println("Total diners: " + totalDiners);
+
+        System.out.println("\nSettings");
+        System.out.println("Service length: " + (closingMinute - openingMinute) + " minutes");
+        System.out.println("Maximum wait: " + maximumWaitTime + " minutes");
+        System.out.println("Base preparation: " + basePreparationTime + " minutes");
+        System.out.println("Dining: " + diningTime + " minutes");
+        System.out.println("Cleanup: " + cleanupTime + " minutes");
+        System.out.println("Kitchen threshold: " + kitchenThreshold + " diners");
+        System.out.println("Extra prep per diner above threshold: " + extraMinutesPerDiner + " minutes");
+    }
+
+    private static void checkHeader(Scanner input, String file, String expected) {
+        if (!input.hasNextLine() || !input.nextLine().trim().equals(expected)) {
+            throw inputError(file, 1, "Expected header: " + expected);
+        }
+    }
+
+    private static String[] readFields(String row, int count, String file, int line) {
+        String[] fields = row.split(",", -1);
+        if (fields.length != count) {
+            throw inputError(file, line, "Expected " + count + " columns.");
+        }
+
+        for (int i = 0; i < fields.length; i++) {
+            fields[i] = fields[i].trim();
+        }
+        return fields;
+    }
+
+    private static void checkId(String id, ArrayList<String> ids, String file, int line) {
+        if (id.isEmpty()) {
+            throw inputError(file, line, "ID is required.");
+        }
+
+        if (ids.contains(id)) {
+            throw inputError(file, line, "Duplicate ID: " + id);
+        }
+    }
+
+    private static int wholeNumber(String text, int minimum, String field, String file, int line) {
+        try {
+            int value = Integer.parseInt(text);
+            if (value >= minimum) {
+                return value;
+            }
+        } catch (NumberFormatException e) {
+            //invalid numbers below
+        }
+        throw inputError(file, line, field + " must be a whole number of " + minimum + " or more.");
+    }
+
+    private static int clockMinutes(String time, String file, int line) {
+        if (!time.matches("([01][0-9]|2[0-3]):[0-5][0-9]")) {
+            throw inputError(file, line, "Time must be valid HH:mm.");
+        }
+
+        String[] parts = time.split(":");
+        return Integer.parseInt(parts[0]) * 60 + Integer.parseInt(parts[1]);
+    }
+
+    private static IllegalArgumentException inputError(String file, int line, String message) {
+        return new IllegalArgumentException(file + ", line " + line + ": " + message);
+    }
+
 }
 
 
@@ -224,7 +312,7 @@ public class Simulation {
 
         try (Scanner input = new Scanner(new File(filename))) {
             if (input.hasNextLine()) {
-                input.nextLine(); // Skip the header.
+                input.nextLine();
             }
 
             while (input.hasNextLine()) {
@@ -246,7 +334,7 @@ public class Simulation {
 
         try (Scanner input = new Scanner(new File(filename))) {
             if (input.hasNextLine()) {
-                input.nextLine(); // Skip the header.
+                input.nextLine();
             }
 
             while (input.hasNextLine()) {

@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-
 public class Party {
     private final String partyId;
     private final int arrivalTime;
