@@ -21,6 +21,7 @@ public class Simulation {
 
         if (simulation.loadInputs()) {
             simulation.printSummary();
+            simulation.runFCFS();
         }
     }
 
